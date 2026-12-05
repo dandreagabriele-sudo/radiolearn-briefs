@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RadioLearn Briefs — Settimana 49 (5 dicembre 2026)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Source Serif 4', Georgia, serif; line-height: 1.65; color: #1f2937; background: #fafaf9; }
+  h1, h2, h3, .ui { font-family: 'Inter', system-ui, sans-serif; }
+  .article-title { font-weight: 600; color: #1e3a5f; }
+  .anchor-text { background: linear-gradient(180deg, transparent 0%, transparent 90%, #fef3c7 90%, #fef3c7 100%); padding: 0 2px; }
+
+  /* Aggancio multidisciplinare — sempre visibile sotto L1 */
+  .anchor-block { margin-top: 12px; padding: 12px 16px; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 4px; }
+  .anchor-block .anchor-label { font-family: 'Inter', sans-serif; font-weight: 600; color: #92400e; font-size: 0.92em; margin-right: 6px; }
+
+  /* Progressive disclosure styling */
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* Level 2 box — "Posso usarlo?" */
+  details.practicality { margin-top: 14px; }
+  details.practicality > summary { padding: 8px 14px; background: #eff6ff; color: #1e40af; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; transition: background 0.15s; }
+  details.practicality > summary:hover { background: #dbeafe; }
+  details.practicality[open] > summary { background: #1e40af; color: white; border-radius: 6px 6px 0 0; }
+  details.practicality > div { padding: 16px 18px; background: #eff6ff; border-radius: 0 0 6px 6px; border: 1px solid #dbeafe; border-top: 0; }
+
+  /* Level 3 box — Deep dive */
+  details.deepdive { margin-top: 8px; }
+  details.deepdive > summary { padding: 8px 14px; background: #f5f3ff; color: #6d28d9; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; transition: background 0.15s; }
+  details.deepdive > summary:hover { background: #ede9fe; }
+  details.deepdive[open] > summary { background: #6d28d9; color: white; border-radius: 6px 6px 0 0; }
+  details.deepdive > div { padding: 16px 18px; background: #f5f3ff; border-radius: 0 0 6px 6px; border: 1px solid #ede9fe; border-top: 0; }
+
+  /* Mermaid diagrams */
+  .mermaid { margin: 16px 0; padding: 16px; background: white; border-radius: 6px; text-align: center; }
+
+  /* Tables inside L2/L3 boxes */
+  details table { width: 100%; font-size: 0.9em; font-family: 'Inter', sans-serif; }
+  details thead th { text-align: left; padding-bottom: 6px; border-bottom: 1px solid #cbd5e1; font-weight: 600; color: #475569; }
+  details tbody td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  details tbody tr:last-child td { border-bottom: 0; }
+
+  /* Card layout for "key takeaways" in L2 */
+  .takeaway-card { padding: 12px 14px; background: white; border-left: 3px solid #1e40af; border-radius: 4px; margin: 8px 0; }
+  .takeaway-card .takeaway-label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85em; color: #1e40af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Glossario chip (invariato) */
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; background: #e0e7ff; color: #3730a3; border-radius: 9999px; font-size: 0.82em; font-weight: 500; cursor: help; font-family: 'Inter', sans-serif; transition: background 0.15s; }
+  .chip:hover { background: #c7d2fe; }
+  .chip-content { display: block; margin-top: 6px; padding: 10px 14px; background: #fef9e7; border-left: 3px solid #d97706; border-radius: 4px; font-size: 0.92em; color: #1f2937; font-family: 'Source Serif 4', serif; }
+  details[open] > summary .chip { background: #fde68a; color: #92400e; }
+
+  /* Badges */
+  .badge-abstract { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 0.75em; font-weight: 500; font-family: 'Inter', sans-serif; }
+  .badge-fulltext { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 0.75em; font-weight: 500; font-family: 'Inter', sans-serif; }
+
+  /* Filo della settimana */
+  .filo { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-left: 4px solid #7c3aed; padding: 24px; border-radius: 6px; }
+</style>
+</head>
+<body class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+
+<!-- HEADER -->
+<header class="border-b border-slate-200 pb-6 mb-10">
+  <p class="ui text-xs uppercase tracking-widest text-slate-500 mb-2">RadioLearn Briefs · Settimana 49</p>
+  <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 leading-tight">Rischio, resa e beneficio non coincidono</h1>
+  <p class="ui text-sm text-slate-500 mt-3">5 dicembre 2026 · 13 selezionati su 206 candidati · finestra 14 giorni</p>
+</header>
+
+<section class="mb-12">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-6 flex items-center gap-2"><span>✨</span> Highlights</h2>
+  <article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1097/LBR.0000000000001100" target="_blank" rel="noopener" class="hover:text-blue-700">Diagnostic Yield and Safety of Robotic Bronchoscopy, Navigational Bronchoscopy, and Radial-EBUS Versus CT-Guided Biopsy of Pulmonary Nodules: Systematic Review and Pairwise Meta-Analysis</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Journal of bronchology & interventional pulmonology · dicembre 2026 · Gupta I, Jbara D, Cho JG et al.</p>
+  <p class="mb-3">Meta-analisi di 17 studi (5502 pazienti) su biopsia dei noduli periferici: la <details class="inline"><summary><span class="chip">RAB</span></summary><span class="chip-content">Robotic-Assisted Bronchoscopy — broncoscopia robotica per raggiungere noduli periferici, spesso guidata da cone-beam CT.</span></details> e la navigazione elettromagnetica hanno una resa diagnostica sovrapponibile alla biopsia TC-guidata (RR 0,98 e 0,90, entrambi non significativi), mentre la <details class="inline"><summary><span class="chip">R-EBUS</span></summary><span class="chip-content">Radial EBUS — sonda ecografica radiale endobronchiale che conferma la posizione della lesione periferica prima della biopsia.</span></details> da sola è inferiore (RR 0,83). Cambia il prezzo: lo pneumotorace passa da circa 26% con la TC-guidata a circa 3% con la robotica. Conta per chi decide la via bioptica di un nodulo periferico.</p>
+  <p class="mb-3"><strong>Confronto che resta: pneumotorace 26,1% con biopsia TC-guidata vs 3,5% con robotica, a resa diagnostica sovrapponibile (83,8% vs 87,0%).</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Resa uguale, costo diverso.</span>
+    La vera differenza tra le tecniche non è quanto tessuto prelevano, ma quanto costa ottenerlo. Il vantaggio della robotica sta nel rischio procedurale, non in una diagnosi migliore. Le tecniche che usavano cone-beam CT rendevano di più di quelle con sola fluoroscopia 2D.</p>
+    <p class="mt-2">❓ Domanda di rottura: quanto della differenza di resa tra R-EBUS e robotica dipende dallo strumento e quanto dalla conferma intraprocedurale della posizione con cone-beam CT?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — quando scegliere quale via</summary>
+    <div>
+      <table><thead><tr><th>Scenario</th><th>Orientamento</th><th>Cautela</th></tr></thead><tbody><tr><td>Nodulo periferico, BPCO o enfisema</td><td>Via bronchiale (RAB o EMN) preferibile</td><td>Il rischio di pneumotorace con TC-guidata è il più alto proprio in questi pazienti</td></tr><tr><td>Lesione pleurica-contigua o accessibile in sicurezza</td><td>TC-guidata resta competitiva</td><td>Resa pooled 83,8%, valida se la finestra è sicura</td></tr><tr><td>Solo R-EBUS con fluoroscopia 2D</td><td>Resa inferiore (RR 0,83)</td><td>Senza imaging 3D di conferma la posizione è sovrastimata</td></tr><tr><td>Lettura dei dati</td><td>Rese pooled non aggiustate</td><td>Solo 8 studi su 17 prospettici o RCT; definizioni di resa non omogenee</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">La scelta oggi si fa sul profilo di rischio e sulla disponibilità di conferma 3D, non su una presunta superiorità diagnostica della robotica. In MDT la domanda diventa: quale complicanza sono disposto a pagare per questa diagnosi?</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="deepdive">
+    <summary>🔬 Deep dive — come ragionare sulla scelta bioptica</summary>
+    <div>
+      <div class="mermaid">
+flowchart TB
+    A["Nodulo periferico da biopsiare"] --> B{"Rischio di pneumotorace alto?"}
+    B -->|Sì| C["Via bronchiale: RAB o EMN"]
+    B -->|No| D{"Conferma 3D disponibile?"}
+    D -->|Sì| C
+    D -->|No| E["TC-guidata"]
+    C --> F["Resa 73-87%, pneumotorace 2-3%"]
+    E --> G["Resa 84%, pneumotorace 26%"]
+    classDef pref fill:#dcfce7,stroke:#166534
+    class C,F pref
+      </div>
+      <p class="mt-3 text-sm">Schema da ricordare: stessa resa, rischio diverso: scegli la via in base al costo della complicanza e alla conferma 3D.</p>
+    </div>
+  </details>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.2147/DDDT.S647250" target="_blank" rel="noopener" class="hover:text-blue-700">Antifibrotic Agent Use and Incident Lung Cancer in Idiopathic Pulmonary Fibrosis: A Propensity Score-Matched Retrospective Cohort Study</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> Drug design, development and therapy · novembre 2026 · Liao KM, Huang SC, Wu JY et al.</p>
+  <p class="mb-3">Coorte retrospettiva TriNetX in <details class="inline"><summary><span class="chip">IPF</span></summary><span class="chip-content">Idiopathic Pulmonary Fibrosis — fibrosi polmonare cronica progressiva ad eziologia ignota, tipicamente con pattern UIP alla HRCT e prognosi sfavorevole.</span></details>: dopo matching 1:1 (7138 pazienti per braccio) il tumore del polmone diagnosticato entro un anno è risultato meno frequente con antifibrotici (22 vs 61 casi, HR 0,34). Anche mortalità (HR 0,85) e outcome composito miglioravano. Gli stessi autori ammettono pochi eventi e confondimento residuo: il dato è un'associazione, non un effetto chemiopreventivo.</p>
+  <p class="mb-3"><strong>Errore da evitare: leggere HR 0,34 come prova che pirfenidone e nintedanib prevengano il tumore, con soli 83 eventi in un anno e una prescrizione decisa dal clinico.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Eventi registrati, non eventi avvenuti.</span>
+    In un database, il tumore esiste solo se qualcuno lo ha diagnosticato e codificato. Chi ha un nodulo sospetto o una prognosi breve spesso non inizia l'antifibrotico. Perciò la prescrizione può selezionare i pazienti, invece di cambiarne il rischio.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale caratteristica clinica prima dell'indice rende un paziente con IPF meno probabile come candidato all'antifibrotico e più probabile come futuro caso di tumore?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — a chi si applica e a chi no</summary>
+    <div>
+      <table><thead><tr><th>Aspetto</th><th>Dato</th><th>Implicazione</th></tr></thead><tbody><tr><td>Popolazione</td><td>IPF, TriNetX US, 2014-2025</td><td>Codifiche da cartella clinica, non diagnosi centralizzate</td></tr><tr><td>Outcome primario</td><td>Tumore del polmone a 1 anno</td><td>Finestra breve: tumori già presenti all'indice possono entrare come "incidenti"</td></tr><tr><td>Eventi</td><td>22 vs 61</td><td>Numeri piccoli: intervallo ampio, instabile</td></tr><tr><td>Disegno</td><td>Retrospettivo, PS-matched</td><td>Non dimostra causalità; indicazione e sorveglianza non bilanciate</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">Non cambia l'indicazione agli antifibrotici né la sorveglianza del paziente IPF, che resta ad alto rischio oncologico. Utile come ipotesi per studi prospettici.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="deepdive">
+    <summary>🔬 Deep dive — tre spiegazioni possibili dello stesso HR</summary>
+    <div>
+      <div class="mermaid">
+flowchart LR
+    A["HR 0,34 tumore a 1 anno"] --> B["Effetto biologico"]
+    A --> C["Selezione alla prescrizione"]
+    A --> D["Sorveglianza diversa"]
+    C --> E["Nodulo sospetto: antifibrotico rinviato"]
+    D --> F["Più CT: più diagnosi, non meno"]
+    B --> G["Da provare in prospettico"]
+    classDef bad fill:#fee2e2,stroke:#991b1b
+    class C,E bad
+      </div>
+      <p class="mt-3 text-sm">Schema da ricordare: un HR basso in un database è una domanda su chi viene trattato, non ancora una risposta su cosa fa il farmaco.</p>
+    </div>
+  </details>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1161/JAHA.126.051261" target="_blank" rel="noopener" class="hover:text-blue-700">Impact of Guideline-Based Indications on Outcomes in Asymptomatic Patients With Severe Aortic Stenosis: Insights From the AVATAR Trial</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Journal of the American Heart Association · novembre 2026 · Banovic M, Iung B, Brkovic V et al.</p>
+  <p class="mb-3">Analisi dello studio randomizzato AVATAR (157 pazienti asintomatici con stenosi aortica severa, AVR precoce vs gestione conservativa). I pazienti con indicazione ESC di classe IIa avevano esiti peggiori (outcome composito 46,8% vs 27,4%), ma il beneficio dell'AVR precoce era simile con o senza IIa (HR 0,48 vs 0,29; P-interazione 0,389). Il rischio più alto non identifica chi guadagna di più dall'intervento.</p>
+  <p class="mb-3"><strong>Errore da evitare: trattare la classe IIa come filtro che decide chi operare, quando segnala solo chi ha più rischio.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Rischio non è beneficio.</span>
+    Un criterio può selezionare pazienti più gravi senza selezionare pazienti più responsivi. Nell'asintomatico il test che conta non è quanto è alto il rischio, ma quanto l'intervento lo abbassa.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale misura servirebbe per dimostrare che un criterio di guideline identifica chi trae beneficio dall'AVR, e non soltanto chi ha più eventi?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — cosa dice (e non dice) il sottogruppo</summary>
+    <div>
+      <table><thead><tr><th>Aspetto</th><th>Dato</th><th>Implicazione</th></tr></thead><tbody><tr><td>Popolazione</td><td>157 pazienti, età media 67 anni, 43% donne</td><td>Stenosi aortica severa asintomatica, singolo trial</td></tr><tr><td>Con IIa (39,5%)</td><td>Evento 46,8%; HR AVR 0,48 (IC 0,23-1,00)</td><td>IC al limite: beneficio non escluso, non certo</td></tr><tr><td>Senza IIa</td><td>Evento 27,4%; HR AVR 0,29 (IC 0,12-0,73)</td><td>Beneficio anche senza indicazione formale</td></tr><tr><td>Interazione</td><td>P=0,389</td><td>Sottogruppo non potenziato: non prova assenza di differenza</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">I dati non permettono di restringere l'AVR precoce ai soli IIa, né di estenderlo a tutti. Guidano la discussione in Heart Team, non sostituiscono le linee guida.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="deepdive">
+    <summary>🔬 Deep dive — lettura corretta del sottogruppo</summary>
+    <div>
+      <div class="mermaid">
+flowchart TB
+    A["Asintomatico, AS severa"] --> B{"Indicazione IIa?"}
+    B -->|Sì: 39,5%| C["Rischio alto: evento 46,8%"]
+    B -->|No: 60,5%| D["Rischio più basso: evento 27,4%"]
+    C --> E["AVR precoce: HR 0,48"]
+    D --> F["AVR precoce: HR 0,29"]
+    E --> G["Interazione P=0,389: nessuna differenza dimostrata"]
+    F --> G
+    classDef key fill:#dbeafe,stroke:#1e40af
+    class G key
+      </div>
+      <p class="mt-3 text-sm">Schema da ricordare: il rischio basale cambia tra i gruppi, il beneficio relativo dell'AVR non cambia in modo dimostrabile.</p>
+    </div>
+  </details>
+</article>
+
+</section>
+
+<section class="mb-10">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-5 flex items-center gap-2"><span>🫁</span> Polmonologia clinica</h2>
+  <article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1186/s12931-026-03863-4" target="_blank" rel="noopener" class="hover:text-blue-700">Antifibrotic therapy in patients with pleuroparenchymal fibroelastosis: a multicentric observational study</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> Respiratory research · settembre 2026 · Ali-Pacha I, Li PZ, Borie R et al.</p>
+  <p class="mb-3">Studio multicentrico francese su 125 pazienti con <details class="inline"><summary><span class="chip">PPFE</span></summary><span class="chip-content">Pleuroparenchymal Fibroelastosis — fibrosi pleuroparenchimale apicale rara, con progressiva perdita di volume dei lobi superiori.</span></details>: 70 (56%) hanno ricevuto un antifibrotico. Il declino annuo di FVC è sceso da −9,25 a −1,37 %pred/anno rispetto al periodo pre-trattamento; la sopravvivenza mediana complessiva è 32 mesi, senza differenza di sopravvivenza significativa tra i gruppi. Prima evidenza multicentrica che il rallentamento funzionale è plausibile in una malattia senza terapia dimostrata.</p>
+  <p class="mb-3"><strong>Numero che resta: FVC da −9,25 a −1,37 %pred/anno dopo antifibrotico, senza vantaggio di sopravvivenza dimostrato.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Prima e dopo non è con e senza.</span>
+    Confrontare un paziente con se stesso prima di trattarlo parte da un momento di massima velocità di declino. Una parte del rallentamento può essere regressione verso la media. Il confronto con i non trattati non mostra beneficio di sopravvivenza.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale parte del rallentamento di FVC dopo l'antifibrotico è effetto del farmaco e quale è semplice conseguenza di aver iniziato la cura nel momento peggiore?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — a chi si applica</summary>
+    <div>
+      <table><thead><tr><th>Aspetto</th><th>Dato</th><th>Implicazione</th></tr></thead><tbody><tr><td>Popolazione</td><td>125 PPFE definita o consistente, 5 centri OrphaLung</td><td>Casi da centri esperti con MDD</td></tr><tr><td>Gruppo trattato</td><td>Più severo e progressivo, DLCO più bassa</td><td>Selezione per indicazione: confronto tra gruppi non equo</td></tr><tr><td>Outcome</td><td>ΔFVC pre/post; sopravvivenza mediana 32 mesi</td><td>Funzione migliora, sopravvivenza non chiaramente</td></tr><tr><td>Disegno</td><td>Retrospettivo osservazionale</td><td>Non è un trial; effetto da confermare</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">In PPFE progressiva, un tentativo di antifibrotico con monitoraggio funzionale è ragionevole. Non è un'indicazione evidence-based, e non sostituisce la valutazione per trapianto.</p>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1177/14799731261508335" target="_blank" rel="noopener" class="hover:text-blue-700">Prognostic impact of blood eosinophils in fibrotic hypersensitivity pneumonitis</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Chronic respiratory disease · novembre 2026 · Mandin V, Hassoun D, Habeau R et al.</p>
+  <p class="mb-3">In 70 pazienti con <details class="inline"><summary><span class="chip">fHP</span></summary><span class="chip-content">Polmonite da ipersensibilità fibrotica — interstiziopatia da esposizione antigenica persistente, con fibrosi spesso peribroncovascolare e air trapping.</span></details>, gli eosinofili basali erano più alti in chi sviluppava un fenotipo <details class="inline"><summary><span class="chip">PPF</span></summary><span class="chip-content">Progressive Pulmonary Fibrosis — fibrosi polmonare non-IPF con peggioramento clinico, funzionale e radiologico entro criteri definiti, come quelli INBUILD.</span></details> (mediana 0,28 G/L). Con soglia 0,3 G/L la sopravvivenza libera da progressione è di 417 vs 763 giorni (HR aggiustato 2,85). Un emocromo semplice potrebbe segnalare chi rischia di progredire, ma la coorte è piccola e monocentrica.</p>
+  <p class="mb-3"><strong>Soglia che resta: eosinofili >0,3 G/L al basale = PFS più corta (417 vs 763 giorni, HR 2,85).</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Un emocromo come spia di fenotipo.</span>
+    La fibrosi con firma di tipo 2 può comportarsi come una malattia diversa da quella senza. In clinica, un valore di laboratorio già disponibile può riclassificare il rischio senza aggiungere esami.</p>
+    <p class="mt-2">❓ Domanda di rottura: l'eosinofilia precede la progressione come marcatore biologico, o riflette un antigene ancora presente che sta causando sia infiammazione sia fibrosi?</p>
+  </div>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1186/s12890-026-04676-3" target="_blank" rel="noopener" class="hover:text-blue-700">Collagen remodeling is elevated in fibrotic hypersensitivity pneumonitis and may distinguish it from idiopathic pulmonary fibrosis</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> BMC pulmonary medicine · settembre 2026 · Christoforidou G, Simões FB, Dræby SD et al.</p>
+  <p class="mb-3">Biomarcatori sierici di turnover di collagene III e VI (PRO-C3, PRO-C6, C3M, C6M) risultano elevati nella <details class="inline"><summary><span class="chip">fHP</span></summary><span class="chip-content">Polmonite da ipersensibilità fibrotica — interstiziopatia da esposizione antigenica persistente, con fibrosi spesso peribroncovascolare e air trapping.</span></details> rispetto ai sani, indipendentemente dal grado di fibrosi, e PRO-C3, PRO-C6 e C6M più alti nella <details class="inline"><summary><span class="chip">IPF</span></summary><span class="chip-content">Idiopathic Pulmonary Fibrosis — fibrosi polmonare cronica progressiva ad eziologia ignota, tipicamente con pattern UIP alla HRCT e prognosi sfavorevole.</span></details> che nella fHP. Nella seconda coorte indipendente solo PRO-C3 conferma la differenza (p=0,044). La separazione è suggestiva, ma coorti di circa 25 pazienti e replica parziale non bastano per un uso diagnostico.</p>
+  <p class="mb-3"><strong>Messaggio che resta: il collagene che si rimodella può aiutare a distinguere IPF da fHP, ma solo PRO-C3 ha retto nella seconda coorte.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Stessa cicatrice, cinetica diversa.</span>
+    Due fibrosi possono avere lo stesso aspetto e un diverso ritmo di deposito e degradazione della matrice. Il biomarcatore prova a leggere il processo, non solo il risultato.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale decisione clinica cambierebbe se un biomarcatore sierico separasse IPF e fHP, quando l'errore costoso è ritardare l'antifibrotico o continuare a non cercare l'antigene?</p>
+  </div>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1177/17534666261510714" target="_blank" rel="noopener" class="hover:text-blue-700">The effect of ambulatory oxygen therapy in interstitial lung disease: A systematic review and meta-analysis</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Therapeutic advances in respiratory disease · novembre 2026 · Farhan M, Abbas SM, Malik T et al.</p>
+  <p class="mb-3">Meta-analisi di 9 studi (305 pazienti) sulla <details class="inline"><summary><span class="chip">AOT</span></summary><span class="chip-content">Ambulatory Oxygen Therapy — ossigenoterapia usata durante sforzo e attività quotidiane, in pazienti con desaturazione da esercizio.</span></details> nelle interstiziopatie. Migliorano distanza al 6MWT (+17,14 m), saturazione al nadir (+7,46 punti) e a fine esercizio (+6,27), con frequenza cardiaca da sforzo più bassa. Qualità di vita (K-BILD), dispnea (Borg) e fatigue non migliorano in modo significativo.</p>
+  <p class="mb-3"><strong>Confronto che resta: +17 m al 6MWT e saturazione migliore, ma nessun guadagno su sintomi e qualità di vita.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Numeri di prova, non di vita.</span>
+    Correggere la desaturazione migliora ciò che si misura durante lo sforzo, non necessariamente ciò che il paziente sente. Il beneficio fisiologico non coincide con un beneficio percepito.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale endpoint dovrebbe giustificare la prescrizione di ossigeno in un paziente ILD che desatura solo sotto sforzo: la saturazione, la distanza o ciò che il paziente riesce a fare?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — quando prescrivere</summary>
+    <div>
+      <table><thead><tr><th>Aspetto</th><th>Dato</th><th>Implicazione</th></tr></thead><tbody><tr><td>Studi</td><td>9, n=305, ROB 2</td><td>Pochi pazienti, studi piccoli</td></tr><tr><td>Funzionali</td><td>6MWD +17,14 m; SpO2 nadir +7,46</td><td>Effetto fisiologico documentato</td></tr><tr><td>Percepiti</td><td>K-BILD +1,76, Borg −0,80, ns</td><td>Nessun beneficio sintomatico dimostrato</td></tr><tr><td>Lettura</td><td>Effetto sulla distanza sotto soglia di rilevanza clinica comunemente citata (circa 24-45 m)</td><td>Beneficio piccolo, da pesare con ingombro e adesione</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">Ha senso per chi desatura in modo documentato sotto sforzo, con obiettivo dichiarato (cammino, sicurezza) e verifica del risultato percepito. Non come trattamento sintomatico automatico.</p>
+      </div>
+    </div>
+  </details>
+</article>
+
+</section>
+
+<section class="mb-10">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-5 flex items-center gap-2"><span>🫁🖥️</span> Imaging toracico</h2>
+  <article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1186/s12885-026-16830-5" target="_blank" rel="noopener" class="hover:text-blue-700">Risk stratification of lung malignancy in a real-world LDCT cohort: implications for screening beyond smoking criteria in Taiwan</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> BMC cancer · settembre 2026 · Lu CY, Lin SH, Chang YJ</p>
+  <p class="mb-3">In una coorte reale di screening con LDCT, 156 partecipanti hanno avuto conferma patologica di tumore del polmone. Il rischio era associato a età ≥45 anni (HR 3,81), fumo (HR 2,48), sesso femminile (HR 1,95) e soprattutto BPCO (HR 11,82). Una quota rilevante dei casi si è verificata in non fumatrici. I criteri basati solo sul pack-year lasciano fuori una parte di chi ha il tumore.</p>
+  <p class="mb-3"><strong>Numero che resta: BPCO = HR 11,82 per tumore del polmone nella coorte LDCT.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Oltre il pack-year.</span>
+    I criteri di screening descrivono chi è a rischio, non chi sviluppa il tumore. L'enfisema che si vede alla TC è già un fattore di rischio visibile.</p>
+    <p class="mt-2">❓ Domanda di rottura: se l'HR per BPCO è così alto, stai misurando il rischio biologico di tumore o la probabilità che chi ha BPCO venga scansionato più spesso e arrivi a una biopsia?</p>
+  </div>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1186/s12877-026-08136-9" target="_blank" rel="noopener" class="hover:text-blue-700">Opportunistic CT sarcopenia screening: multicenter validation of sex-specific T12-to-L3 conversion models</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> BMC geriatrics · agosto 2026 · Xiong Y, Ye G, Guo W et al.</p>
+  <p class="mb-3">Studio multicentrico che costruisce formule sesso-specifiche per stimare i parametri muscolari di L3 (<details class="inline"><summary><span class="chip">SMI</span></summary><span class="chip-content">Skeletal Muscle Index — area muscolare scheletrica a livello vertebrale TC, normalizzata per statura, usata per definire sarcopenia.</span></details>) da una TC al livello T12, utile quando L3 non è nel campo (per esempio TC toracica). Tra T12 e L3 c'è un bias sistematico (SMI maschile circa −13 cm²/m²), anche con concordanza buona (CCC 0,82-0,90). I modelli con età e BMI hanno R² 0,68-0,83 e superano quelli semplici in tutte le coorti di validazione.</p>
+  <p class="mb-3"><strong>Errore da evitare: applicare le soglie di sarcopenia di L3 a misure T12 senza conversione.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Stessa misura, altro livello.</span>
+    Il muscolo non è uniforme lungo il rachide: cambiando livello cambia il numero, non il paziente. Servono formule di conversione prima di confrontare con i cut-off.</p>
+    <p class="mt-2">❓ Domanda di rottura: cosa garantisce che una formula derivata e validata sulle stesse popolazioni funzioni anche sul paziente con malattia polmonare avanzata, in cui il muscolo e l'indice di massa cambiano?</p>
+  </div>
+</article>
+
+</section>
+
+<section class="mb-10">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-5 flex items-center gap-2"><span>❤️🖥️</span> Cardio imaging</h2>
+  <article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1161/JAHA.126.051320" target="_blank" rel="noopener" class="hover:text-blue-700">Anatomic-Hemodynamic Discordance in Low-Flow, Low-Gradient Aortic Stenosis: A Clinical Challenge</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Journal of the American Heart Association · novembre 2026 · Mousavi RA, Argulian E, Clavel MA et al.</p>
+  <p class="mb-3">In 431 pazienti con stenosi aortica <details class="inline"><summary><span class="chip">LFLG</span></summary><span class="chip-content">Low-Flow Low-Gradient — stenosi aortica con gittata ridotta e gradiente medio basso, dove la severità è difficile da stabilire.</span></details>, la gravità secondo <details class="inline"><summary><span class="chip">AVC</span></summary><span class="chip-content">Aortic Valve Calcium score — carico di calcio valvolare aortico in unità Agatston alla TC, indice anatomico di gravità della stenosi.</span></details> e secondo il rapporto gradiente medio/area (MG/EOA ≥25) coincide solo nel 56%. Tra i casi severi emodinamicamente, il 55% non è severo anatomicamente; il contrario riguarda solo il 18%. Variando le soglie la concordanza resta tra 37% e 65%.</p>
+  <p class="mb-3"><strong>Numero che resta: solo 56% di concordanza tra severità anatomica ed emodinamica.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Due testimoni, due versioni.</span>
+    Calcio e emodinamica misurano due cose: quanto è calcificata la valvola e quanto ostacola il flusso. Se discordano, nessuna delle due è automaticamente quella giusta.</p>
+    <p class="mt-2">❓ Domanda di rottura: quando un paziente è severo all'emodinamica ma non al calcio, quale fenomeno fisiopatologico lo spiega: soglia sbagliata, malattia precoce o flusso che inganna il gradiente?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — quando usarlo</summary>
+    <div>
+      <table><thead><tr><th>Scenario</th><th>Cosa fare</th><th>Perché</th></tr></thead><tbody><tr><td>AS LFLG discordante</td><td>Integrare calcio, emodinamica e contesto</td><td>Concordanza modesta: nessun test basta da solo</td></tr><tr><td>Calcio alto, MG/EOA <25 (18% dei severi anatomici)</td><td>Rivalutare flusso e misure</td><td>Possibile sottostima emodinamica</td></tr><tr><td>MG/EOA ≥25, calcio basso (55%)</td><td>Cautela: soglie AVC sesso-specifiche</td><td>Può essere malattia precoce o cut-off conservativo</td></tr><tr><td>Lettura</td><td>Studio osservazionale su 431 pazienti</td><td>Descrive la discordanza, non dice chi ha ragione</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">Nella discordanza, la decisione va a Heart Team con tutti i dati: la prognosi dei gruppi discordanti non è ancora definita.</p>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1111/eci.70294" target="_blank" rel="noopener" class="hover:text-blue-700">Diagnostic Performance of Photon-Counting Coronary CT Angiography in Patients Undergoing TAVI: A Comparison With Invasive Angiography</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> European journal of clinical investigation · dicembre 2026 · Zuhair Kassem T, Moshage M, Khanna S et al.</p>
+  <p class="mb-3">In 201 pazienti valutati per <details class="inline"><summary><span class="chip">TAVI</span></summary><span class="chip-content">Transcatheter Aortic Valve Implantation — sostituzione valvolare aortica per via transcatetere nella stenosi aortica severa sintomatica.</span></details>, la <details class="inline"><summary><span class="chip">PCCT</span></summary><span class="chip-content">Photon-Counting CT — TC con detettori a conteggio di fotoni, che offre risoluzione spaziale più alta e meno blooming delle calcificazioni.</span></details> coronarica è stata confrontata con la coronarografia invasiva: per stenosi ≥50% sensibilità 98,4% e valore predittivo negativo 97,2%. Il 35,8% dei pazienti era CT-negativo (70 veri negativi, 2 falsi), con segmenti non valutabili contati come positivi. Un gatekeeper non invasivo plausibile prima della TAVI.</p>
+  <p class="mb-3"><strong>Numero che resta: VPN 97,2% a soglia ≥50%, con 36% di pazienti che potevano evitare la coronarografia.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Escludere, non solo trovare.</span>
+    In un anziano con calcio coronarico e valvola da trattare, il valore della CT sta nel dire "qui non c'è nulla da stentare". Escludere bene vale più di descrivere bene.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale proporzione di pazienti non valutabili o calcifici trasforma un alto VPN in un beneficio solo teorico, e come cambia il numero se non conti i non valutabili come positivi?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — a chi si applica</summary>
+    <div>
+      <table><thead><tr><th>Aspetto</th><th>Dato</th><th>Implicazione</th></tr></thead><tbody><tr><td>Popolazione</td><td>201 pazienti, età media 79,6 anni</td><td>Pre-TAVI, alta prevalenza CAD (63% ≥50%)</td></tr><tr><td>Qualità immagine</td><td>Buona o eccellente in 83,1%</td><td>Il resto richiede ICA o ripetizione</td></tr><tr><td>Prestazione</td><td>Sens 98,4%, spec 93,3%, VPN 97,2%</td><td>Ottima esclusione; PPV 96,1% meno sorprendente a prevalenza alta</td></tr><tr><td>Disegno</td><td>Monocentrico, ICA come riferimento</td><td>Validare in altri centri prima di sostituire il percorso</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">Se la PCCT è disponibile, può essere il primo passo, riservando la ICA ai positivi e ai non valutabili. Evita procedure invasive in circa un terzo dei pazienti.</p>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1002/clc.70521" target="_blank" rel="noopener" class="hover:text-blue-700">Role of Cardiac Magnetic Resonance in Predicting Response to Cardiac Resynchronization Therapy: A Systematic Review and Meta-Analysis</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Clinical cardiology · dicembre 2026 · Shati AA, Moawad MHED, Alqahtani NG et al.</p>
+  <p class="mb-3">Meta-analisi di 13 coorti (543 responder, 347 non-responder alla <details class="inline"><summary><span class="chip">CRT</span></summary><span class="chip-content">Cardiac Resynchronization Therapy — stimolazione biventricolare per scompenso con dissincronia elettrica, per ricoordinare la contrazione ventricolare.</span></details>): chi risponde ha in media 12,86% di cicatrice in meno alla risonanza e meno <details class="inline"><summary><span class="chip">LGE</span></summary><span class="chip-content">Late Gadolinium Enhancement — enhancement tardivo miocardico alla risonanza cardiaca, marcatore di cicatrice o fibrosi.</span></details>, con eterogeneità bassa per LGE. I volumi e la frazione di eiezione non distinguono i due gruppi al basale. La cicatrice è un limite alla risposta, meglio di ciò che si misura con la funzione.</p>
+  <p class="mb-3"><strong>Messaggio che resta: nella selezione per CRT conta quanta cicatrice c'è, più della frazione di eiezione.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Cosa non può rispondere.</span>
+    La CRT ricoordina un miocardio che può contrarsi, non sostituisce il tessuto che è già cicatrice. Il volume dice quanto è dilatato il cuore, la cicatrice dice quanto resta da riattivare.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale parametro della risonanza ti aiuterebbe a escludere un candidato alla CRT, sapendo che LVEF e volumi non distinguono responder e non-responder?</p>
+  </div>
+
+  <details class="practicality">
+    <summary>📋 Posso usarlo nella pratica clinica? — quando serve la risonanza</summary>
+    <div>
+      <table><thead><tr><th>Scenario</th><th>Cosa fare</th><th>Perché</th></tr></thead><tbody><tr><td>Candidato CRT dubbio o ischemico</td><td>CMR con LGE pre-impianto</td><td>Scar burden alto = minore probabilità di risposta</td></tr><tr><td>LVEF e volumi</td><td>Non usarli per predire la risposta</td><td>Simili tra responder e non-responder</td></tr><tr><td>Lettura</td><td>13 coorti osservazionali (NOS)</td><td>Associazione, non regola decisionale con soglie</td></tr></tbody></table>
+      <div class="takeaway-card mt-4">
+        <p><span class="takeaway-label">Bottom line</span></p>
+        <p class="mt-1">La CMR aggiunge informazione utile prima dell'impianto, senza una soglia di scar universale: non escludere da sola.</p>
+      </div>
+    </div>
+  </details>
+</article>
+
+<article class="mb-10">
+  <h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1016/j.jcin.2026.07.054" target="_blank" rel="noopener" class="hover:text-blue-700">Transcatheter Valve Repair of Tricuspid Regurgitation: 2-Year Outcomes From the TriCLASP Study</a></h3>
+  <p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> JACC. Cardiovascular interventions · novembre 2026 · Geisler T, Lapp H, Schofer N et al.</p>
+  <p class="mb-3">Follow-up a 2 anni di TriCLASP, studio europeo single-arm su 300 pazienti (età 80 anni; 75,8% con <details class="inline"><summary><span class="chip">TR</span></summary><span class="chip-content">Tricuspid Regurgitation — insufficienza della valvola tricuspide, con sovraccarico di volume del ventricolo destro e congestione sistemica.</span></details> ≥severa) trattati con riparazione edge-to-edge PASCAL. L'81,3% ha TR ≤moderata a 2 anni; ospedalizzazioni per scompenso −71,4%, sopravvivenza 77,5%, 6MWD +26,6 m. Esiti simili con TR severa o ≤moderata. È un registro senza controllo.</p>
+  <p class="mb-3"><strong>Errore da evitare: leggere il calo delle ospedalizzazioni di uno studio single-arm come effetto causale della riparazione.</strong></p>
+
+  <div class="anchor-block">
+    <p><span class="anchor-label">🧠 L'aggancio: Chi resta in studio.</span>
+    Un confronto prima/dopo sui sopravvissuti mostra miglioramento anche in assenza di effetto, per regressione verso la media e per selezione di chi arriva a 2 anni. Il registro dimostra durabilità, non superiorità.</p>
+    <p class="mt-2">❓ Domanda di rottura: quale gruppo di controllo servirebbe per sapere quanta parte del −71,4% di ospedalizzazioni è merito della riparazione e quanta della storia naturale?</p>
+  </div>
+</article>
+
+</section>
+
+
+
+
+
+<footer class="mt-16 pt-6 border-t border-slate-200 text-sm text-slate-500 ui">
+  <p>Brief generato automaticamente da RadioLearn Briefs il 5 dicembre 2026, ore 14:15.</p>
+  <p class="mt-2">Sorgenti: PubMed (NCBI), arXiv, medRxiv, Oxford Academic, Fleischner Society, industria radiologica.</p>
+  
+  <p class="mt-4"><a href="../index.html" class="text-blue-700 hover:underline">← Archivio brief</a></p>
+</footer>
+
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose', fontFamily: 'Inter, system-ui, sans-serif' });
+</script>
+
+</body>
+</html>

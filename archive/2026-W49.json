@@ -1,0 +1,36 @@
+{
+ "brief_id": "2026-W49",
+ "generated_at": "2026-12-05T14:15:20+01:00",
+ "candidates_count": 206,
+ "selected_count": 13,
+ "selected_dois": [
+  "10.1097/LBR.0000000000001100",
+  "10.2147/DDDT.S647250",
+  "10.1161/JAHA.126.051261",
+  "10.1186/s12931-026-03863-4",
+  "10.1177/14799731261508335",
+  "10.1186/s12890-026-04676-3",
+  "10.1177/17534666261510714",
+  "10.1186/s12885-026-16830-5",
+  "10.1186/s12877-026-08136-9",
+  "10.1161/JAHA.126.051320",
+  "10.1111/eci.70294",
+  "10.1002/clc.70521",
+  "10.1016/j.jcin.2026.07.054"
+ ],
+ "headline": "Rischio, resa e beneficio non coincidono",
+ "sources_status": {
+  "pubmed_ild_clinica": "ok",
+  "pubmed_ild_imaging": "ok",
+  "pubmed_cardio_imaging": "ok",
+  "arxiv_ild_imaging": "ok",
+  "arxiv_cardio_imaging": "ok",
+  "medrxiv": "ok",
+  "rss_AJRCCM (Oxford)": "ok",
+  "rss_European Respiratory Journal": "ok",
+  "rss_Chest": "ok",
+  "rss_Insights into Imaging": "ok",
+  "guidelines": "ok",
+  "industry": "ok"
+ }
+}
