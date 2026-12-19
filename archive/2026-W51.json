@@ -1,0 +1,34 @@
+{
+ "brief_id": "2026-W51",
+ "generated_at": "2026-12-19T14:13:36+01:00",
+ "candidates_count": 208,
+ "selected_count": 11,
+ "selected_dois": [
+  "10.1016/j.jcin.2026.09.012",
+  "10.1038/s41591-026-04780-1",
+  "10.1183/13993003.00288-2026",
+  "10.1186/s12931-026-03862-5",
+  "10.1186/s13075-026-03890-y",
+  "10.1186/s41747-026-00864-2",
+  "10.31744/einstein_journal/2025AO1283",
+  "10.1148/ryct.260055",
+  "10.1016/j.jcin.2026.10.026",
+  "10.1111/echo.70696",
+  "10.1161/CIRCIMAGING.125.018217"
+ ],
+ "headline": "Più tempo, più sorveglianza, meno sicurezza",
+ "sources_status": {
+  "pubmed_ild_clinica": "ok",
+  "pubmed_ild_imaging": "ok",
+  "pubmed_cardio_imaging": "ok",
+  "arxiv_ild_imaging": "ok",
+  "arxiv_cardio_imaging": "ok",
+  "medrxiv": "ok",
+  "rss_AJRCCM (Oxford)": "ok",
+  "rss_European Respiratory Journal": "ok",
+  "rss_Chest": "ok",
+  "rss_Insights into Imaging": "ok",
+  "guidelines": "ok",
+  "industry": "ok"
+ }
+}

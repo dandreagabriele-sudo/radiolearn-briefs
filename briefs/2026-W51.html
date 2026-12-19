@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RadioLearn Briefs — Settimana 51 (19 dicembre 2026)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Source Serif 4', Georgia, serif; line-height: 1.65; color: #1f2937; background: #fafaf9; }
+  h1, h2, h3, .ui { font-family: 'Inter', system-ui, sans-serif; }
+  .article-title { font-weight: 600; color: #1e3a5f; }
+  .anchor-text { background: linear-gradient(180deg, transparent 0%, transparent 90%, #fef3c7 90%, #fef3c7 100%); padding: 0 2px; }
+
+  /* Aggancio multidisciplinare — sempre visibile sotto L1 */
+  .anchor-block { margin-top: 12px; padding: 12px 16px; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 4px; }
+  .anchor-block .anchor-label { font-family: 'Inter', sans-serif; font-weight: 600; color: #92400e; font-size: 0.92em; margin-right: 6px; }
+
+  /* Progressive disclosure styling */
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* Level 2 box — "Posso usarlo?" */
+  details.practicality { margin-top: 14px; }
+  details.practicality > summary { padding: 8px 14px; background: #eff6ff; color: #1e40af; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; transition: background 0.15s; }
+  details.practicality > summary:hover { background: #dbeafe; }
+  details.practicality[open] > summary { background: #1e40af; color: white; border-radius: 6px 6px 0 0; }
+  details.practicality > div { padding: 16px 18px; background: #eff6ff; border-radius: 0 0 6px 6px; border: 1px solid #dbeafe; border-top: 0; }
+
+  /* Level 3 box — Deep dive */
+  details.deepdive { margin-top: 8px; }
+  details.deepdive > summary { padding: 8px 14px; background: #f5f3ff; color: #6d28d9; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-weight: 500; font-size: 0.9em; transition: background 0.15s; }
+  details.deepdive > summary:hover { background: #ede9fe; }
+  details.deepdive[open] > summary { background: #6d28d9; color: white; border-radius: 6px 6px 0 0; }
+  details.deepdive > div { padding: 16px 18px; background: #f5f3ff; border-radius: 0 0 6px 6px; border: 1px solid #ede9fe; border-top: 0; }
+
+  /* Mermaid diagrams */
+  .mermaid { margin: 16px 0; padding: 16px; background: white; border-radius: 6px; text-align: center; }
+
+  /* Tables inside L2/L3 boxes */
+  details table { width: 100%; font-size: 0.9em; font-family: 'Inter', sans-serif; }
+  details thead th { text-align: left; padding-bottom: 6px; border-bottom: 1px solid #cbd5e1; font-weight: 600; color: #475569; }
+  details tbody td { padding: 8px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  details tbody tr:last-child td { border-bottom: 0; }
+
+  /* Card layout for "key takeaways" in L2 */
+  .takeaway-card { padding: 12px 14px; background: white; border-left: 3px solid #1e40af; border-radius: 4px; margin: 8px 0; }
+  .takeaway-card .takeaway-label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85em; color: #1e40af; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Glossario chip (invariato) */
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; background: #e0e7ff; color: #3730a3; border-radius: 9999px; font-size: 0.82em; font-weight: 500; cursor: help; font-family: 'Inter', sans-serif; transition: background 0.15s; }
+  .chip:hover { background: #c7d2fe; }
+  .chip-content { display: block; margin-top: 6px; padding: 10px 14px; background: #fef9e7; border-left: 3px solid #d97706; border-radius: 4px; font-size: 0.92em; color: #1f2937; font-family: 'Source Serif 4', serif; }
+  details[open] > summary .chip { background: #fde68a; color: #92400e; }
+
+  /* Badges */
+  .badge-abstract { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 0.75em; font-weight: 500; font-family: 'Inter', sans-serif; }
+  .badge-fulltext { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 0.75em; font-weight: 500; font-family: 'Inter', sans-serif; }
+
+  /* Filo della settimana */
+  .filo { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-left: 4px solid #7c3aed; padding: 24px; border-radius: 6px; }
+</style>
+</head>
+<body class="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+
+<!-- HEADER -->
+<header class="border-b border-slate-200 pb-6 mb-10">
+  <p class="ui text-xs uppercase tracking-widest text-slate-500 mb-2">RadioLearn Briefs · Settimana 51</p>
+  <h1 class="text-3xl sm:text-4xl font-bold text-slate-800 leading-tight">Più tempo, più sorveglianza, meno sicurezza</h1>
+  <p class="ui text-sm text-slate-500 mt-3">19 dicembre 2026 · 11 selezionati su 208 candidati · finestra 14 giorni</p>
+</header>
+
+<section class="mb-12">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-6 flex items-center gap-2"><span>✨</span> Highlights</h2>
+  <article class="mb-10">
+<h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1016/j.jcin.2026.09.012" target="_blank" rel="noopener" class="hover:text-blue-700">Optical Coherence Tomography Guidance for Left Main Coronary Intervention: Results From the OCCUPI Randomized Trial.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> JACC. Cardiovascular interventions · 2026-12 · Lee J, Lee SJ, Lee JY et al.</p>
+<p class="mb-3">Sottoanalisi prespecificata di OCCUPI sui soli PCI del tronco comune (n=229): la guida OCT riduce l'endpoint composito a 1 anno rispetto alla sola angiografia (5,3% vs 13,8%; HR 0,37), soprattutto per meno infarti. Conta per chi tratta il tronco comune: lì il dettaglio intravascolare cambia gli eventi. <strong>Numero che resta: 5,3% vs 13,8% a 1 anno.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Vedere il lume o indovinarlo.</span> L'angiografia mostra la sagoma del lume; l'OCT mostra la parete e lo stent. Nel tronco comune, dove un errore di espansione o apposizione pesa di più, misurare batte stimare. ❓ <strong>Domanda di rottura:</strong> quale informazione sul risultato dello stent l'angiografia non può dare e che spiega la riduzione degli infarti?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><table><thead><tr><th>Domanda</th><th>Risposta dal dato</th></tr></thead><tbody><tr><td>Chi?</td><td>PCI del tronco comune, lesioni complesse</td></tr><tr><td>Evidenza</td><td>Sottogruppo prespecificato di RCT, n=229: ipotesi, non prova definitiva</td></tr><tr><td>Cautela</td><td>IC larga (0,14-0,94); TVR solo trend (HR 0,38, p=0,067)</td></tr><tr><td>Non cambia</td><td>Infarto periprocedurale e nefropatia da contrasto simili</td></tr></tbody></table><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">Se hai l'OCT, nel tronco comune è ragionevole usarlo; il dato è però un sottogruppo con pochi eventi.</p></div></div></details>
+<details class="deepdive"><summary>🔬 Deep dive</summary><div><div class="mermaid">
+flowchart LR
+  A["PCI tronco comune"] --> B{"Guida"}
+  B -->|Angiografia| C["Eventi 13,8%"]
+  B -->|OCT| D["Eventi 5,3%"]
+  D --> E["Meno infarti: 2,7% vs 10,3%"]
+  classDef p fill:#dbeafe,stroke:#1e40af
+  class D,E p
+</div><p class="mt-3 text-sm"><strong>Schema da ricordare:</strong> stessa lesione, due modi di guidare, eventi più che dimezzati nel sottogruppo.</p></div></details>
+</article>
+<article class="mb-10">
+<h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1038/s41591-026-04780-1" target="_blank" rel="noopener" class="hover:text-blue-700">IL-1β-neutralizing antibody canakinumab for lung precancer interception: phase 2 Can-Prevent-Lung trial interim results.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> Nature medicine · 2026-12-10 · Hu X, Park MD, Montégut L et al.</p>
+<p class="mb-3">Studio di fase 2 a braccio singolo (interim, 15 pazienti) con canakinumab (anti-IL-1β) su noduli polmonari persistenti o progressivi <details class="inline"><summary><span class="chip">LUAD</span></summary><span class="chip-content">Adenocarcinoma polmonare: tumore del polmone periferico, spesso preceduto da noduli sub-solidi precursori.</span></details>. Nessuna risposta parziale ≥30% (criterio di futilità soddisfatto), ma 10/15 con riduzione dimensionale e buona tollerabilità; endpoint emendato a non-progressione. <strong>Errore da evitare: leggere un interim di 15 pazienti come efficacia.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Intercettare, non solo sorvegliare.</span> La sorveglianza TC osserva il nodulo; qui si prova ad agire sul microambiente infiammatorio che lo fa crescere. In clinica resta: nessun cambio di pratica, ma il nodulo precursore diventa un bersaglio. ❓ <strong>Domanda di rottura:</strong> quale endpoint dimostra che hai intercettato la progressione e non solo osservato la storia naturale di noduli indolenti?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><table><thead><tr><th>Domanda</th><th>Risposta</th></tr></thead><tbody><tr><td>Applicabile?</td><td>No: ricerca, trial in corso (NCT04789681)</td></tr><tr><td>Limite</td><td>n=15, braccio singolo, nodulo indolente senza controllo</td></tr><tr><td>Segnale</td><td>Marker mieloidi pre-trattamento associati alla traiettoria di crescita</td></tr></tbody></table><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">Non è un farmaco da usare: è un razionale biologico per futuri trial di prevenzione.</p></div></div></details>
+<details class="deepdive"><summary>🔬 Deep dive</summary><div><div class="mermaid">
+flowchart TB
+  A["Macrofagi alveolari IL-1+"] --> B["Cellule IL-1R1+ pro-tumorali"]
+  B --> C["Progressione del nodulo"]
+  D["Canakinumab anti-IL-1β"] -.blocca.-> A
+  C --> E["Endpoint: non-progressione"]
+</div><p class="mt-3 text-sm"><strong>Schema da ricordare:</strong> infiammazione mieloide → progressione; bloccarla è l'ipotesi, non ancora il risultato.</p></div></details>
+</article>
+<article class="mb-10">
+<h3 class="article-title text-lg mb-1"><a href="https://doi.org/10.1183/13993003.00288-2026" target="_blank" rel="noopener" class="hover:text-blue-700">Trastuzumab deruxtecan-associated interstitial lung disease by VigiBase disproportionality analysis and real-world multicentre cohort report.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> The European respiratory journal · 2026-12-17 · Elu L, Canellas A, Bihan K et al.</p>
+<p class="mb-3">Farmacovigilanza (VigiBase) più coorte francese multicentrica di 600 pazienti: ILD da trastuzumab deruxtecan (T-DXd) in 11,7%, esordio mediano 3,4 mesi, pattern prevalente <details class="inline"><summary><span class="chip">OP</span></summary><span class="chip-content">Polmonite organizzativa: risposta infiammatoria con tappi di tessuto di granulazione negli spazi aerei, tipicamente consolidazioni migranti e ground-glass.</span></details> (52%); nei casi fatali predomina il danno alveolare diffuso. Fattori di rischio: ILD preesistente (HR 8,7), dose 6,4 mg/kg, fumo. Recidiva alla rechallenge 30%. <strong>Numero che resta: 11,7% (67/600).</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Finestra di sorveglianza.</span> Il rischio non è uniforme nel tempo: il 60% degli eventi cade nei primi 4 mesi. Il radiologo diventa il sensore: la TC precoce definisce se il pattern è ancora OP o sta virando a DAD. ❓ <strong>Domanda di rottura:</strong> quale pattern TC, a quale tempo, trasforma la sorveglianza da generica a decisionale per sospendere il farmaco?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><table><thead><tr><th>Scenario</th><th>Implicazione</th></tr></thead><tbody><tr><td>ILD preesistente</td><td>Rischio ×8,7: discutere in MDT prima di iniziare</td></tr><tr><td>Primi 4 mesi</td><td>Sorveglianza radiologica ravvicinata</td></tr><tr><td>Grado 2</td><td>Interruzione tempestiva; rechallenge solo con cautela</td></tr><tr><td>Grado ≥3</td><td>19,4% dei pazienti, 6 decessi (9%)</td></tr></tbody></table><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">Sorveglianza TC precoce, stop rapido, rechallenge selezionata dopo grado 2.</p></div></div></details>
+<details class="deepdive"><summary>🔬 Deep dive</summary><div><div class="mermaid">
+flowchart LR
+  A["T-DXd avviato"] --> B["TC/clinica nei primi 4 mesi"]
+  B --> C{"ILD?"}
+  C -->|No| D["Continua"]
+  C -->|Sì grado 1-2| E["Interrompi/valuta rechallenge"]
+  C -->|Grado ≥3| F["Stop + steroidi"]
+  classDef r fill:#fee2e2,stroke:#991b1b
+  class F r
+</div><p class="mt-3 text-sm"><strong>Schema da ricordare:</strong> rischio concentrato nei primi 4 mesi, pattern OP reversibile vs DAD fatale.</p></div></details>
+</article>
+
+</section>
+
+<section class="mb-10">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-5 flex items-center gap-2"><span>🫁</span> Polmonologia clinica</h2>
+  <article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1186/s12931-026-03862-5" target="_blank" rel="noopener" class="hover:text-blue-700">Timing of antifibrotic therapy and prognosis in idiopathic pulmonary fibrosis: real-world evidence from the French Colibri-ILD SNDS database.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> Respiratory research · 2026-08-15 · Cottin V, Crestani B, Najean M et al.</p>
+<p class="mb-3">Dati real-world francesi (SNDS + registro Colibri-ILD, 207 pazienti con <details class="inline"><summary><span class="chip">IPF</span></summary><span class="chip-content">Fibrosi polmonare idiopatica: fibrosi progressiva ad eziologia ignota, pattern UIP alla HRCT, prognosi sfavorevole.</span></details>): iniziare l'antifibrotico dopo 6-12 mesi invece che entro 6 mesi non cambia la sopravvivenza, ma aumenta peggioramento di malattia (HR 1,57) e ricoveri respiratori (HR 1,81). <strong>Messaggio che resta: ritardare l'antifibrotico costa ricoveri, anche se non ancora sopravvivenza.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Tempo come variabile terapeutica.</span> Il ritardo non è neutro: è un'esposizione. Ma con 39 pazienti nel braccio deferred la mancanza di differenza in sopravvivenza non prova equivalenza. ❓ <strong>Domanda di rottura:</strong> quale bias di selezione può spiegare perché alcuni pazienti sono stati trattati tardi e come lo corregge (o no) il SIPTW?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">Con diagnosi di IPF, valutare l'avvio entro 6 mesi, salvo controindicazioni individuali. Dato retrospettivo, 19% deferred.</p></div></div></details>
+</article>
+<article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1186/s13075-026-03890-y" target="_blank" rel="noopener" class="hover:text-blue-700">Diagnostic accuracy of lung ultrasound for the detection of interstitial lung disease in rheumatoid arthritis: a systematic review and meta-analysis.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> Arthritis research & therapy · 2026-09-17 · Mohammad Reza Beigi D, Pellegrino G, Dal Fabbro MD et al.</p>
+<p class="mb-3">Meta-analisi diagnostica (14 studi) sull'ecografia polmonare per ILD nell'artrite reumatoide, HRCT come riferimento: con ≥5 B-lines sensibilità 84%, specificità 75,5%, LR− 0,21 e LR+ 3,45. <strong>Confronto che resta: LR− 0,21 vs LR+ 3,45.</strong> Utile per escludere, non per confermare.</p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Rule-out, non rule-in.</span> Un test con LR− forte ma LR+ modesto sposta la probabilità verso il basso, non verso la diagnosi. Va usato come filtro che risparmia HRCT. ❓ <strong>Domanda di rottura:</strong> in quale prevalenza pre-test di RA-ILD un LR− di 0,21 basta davvero a evitare la HRCT?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">Screening ecografico utile per selezionare; ogni positività richiede HRCT. Soglie e protocolli variano, eterogeneità elevata.</p></div></div></details>
+</article>
+
+</section>
+
+<section class="mb-10">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-5 flex items-center gap-2"><span>🫁🖥️</span> Imaging toracico</h2>
+  <article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1186/s41747-026-00864-2" target="_blank" rel="noopener" class="hover:text-blue-700">Clinical role of modern low-field MRI (0.55 T) in comparison with photon counting CT in interstitial lung disease patients.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> European radiology experimental · 2026-12-18 · Tárnoki ÁD, Szabó G, Török B et al.</p>
+<p class="mb-3">29 pazienti con ILD studiati con TC a conteggio di fotoni (<details class="inline"><summary><span class="chip">PCD-CT</span></summary><span class="chip-content">Photon-counting detector CT: TC con rivelatori a conteggio di fotoni, alta risoluzione spaziale e minor rumore.</span></details>) e RM a basso campo 0,55 T: tutti i pattern della PCD-CT sono identificabili in RM, ma l'estensione è sottostimata nel 61-65% dei casi. <strong>Errore da evitare: confondere la rilevabilità del pattern con la quantificazione dell'estensione.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Vedere vs misurare.</span> Riconoscere un pattern e quantificarne l'estensione sono due compiti diversi. La RM a basso campo mostra il fenomeno ma ne sottostima la quantità. ❓ <strong>Domanda di rottura:</strong> quale decisione clinica dipende dall'estensione e non solo dalla presenza del pattern?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">RM 0,55 T: alternativa senza radiazioni per casi selezionati, non sostituto della HRCT nello staging di estensione. Piccolo studio monocentrico.</p></div></div></details>
+</article>
+<article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.31744/einstein_journal/2025AO1283" target="_blank" rel="noopener" class="hover:text-blue-700">Artificial intelligence in a Brazilian lung cancer screening program: accuracy and predictive values.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Einstein (Sao Paulo, Brazil) · 2025-12-05 · Santos RSD, Teles GBDS, Chate RC et al.</p>
+<p class="mb-3">790 TC a basse dosi da screening polmonare brasiliano: l'AI ha sensibilità 92,5% e VPN 97,8%, ma specificità 78,5% e VPP 50%. Persi diversi noduli subsolidi, nessuno >8 mm. <strong>Numero che resta: VPN 97,8%.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: AI come rete di sicurezza.</span> Con VPP al 50% l'AI genera lavoro; con VPN al 97,8% può rassicurare. Il valore sta nel secondo lettore, non nel primo. ❓ <strong>Domanda di rottura:</strong> dove nel flusso di screening la bassa specificità costa meno del beneficio di una VPN alta?</p></div>
+</article>
+
+</section>
+
+<section class="mb-10">
+  <h2 class="ui text-xl font-semibold text-slate-700 mb-5 flex items-center gap-2"><span>❤️🖥️</span> Cardio imaging</h2>
+  <article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1148/ryct.260055" target="_blank" rel="noopener" class="hover:text-blue-700">Comparative Prognostic Value of Left Ventricular Functional Recovery and Microvascular Obstruction Resolution in Reperfused STEMI.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Radiology. Cardiothoracic imaging · 2026-12 · Xiang JY, An DA, Chen BH et al.</p>
+<p class="mb-3">Coorte di 519 pazienti con STEMI e RM seriale (5 giorni e 6 mesi): la persistenza di disfunzione VS (LVEF <50% senza recupero ≥5 punti) predice MACE (HR 2,54) meglio della <details class="inline"><summary><span class="chip">MVO</span></summary><span class="chip-content">Microvascular obstruction: area di mancata riperfusione microvascolare nel miocardio infartuato, vista alla RM come core ipointenso.</span></details> persistente (HR 2,11, p=0,07). <strong>Messaggio che resta: il recupero funzionale pesa più del danno microvascolare residuo.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Struttura vs funzione.</span> L'MVO mostra il danno, la LVEF mostra quanto il cuore ha recuperato; la prognosi segue soprattutto ciò che resta funzionalmente. ❓ <strong>Domanda di rottura:</strong> se la LVEF media il 20% dell'effetto dell'MVO, quale meccanismo spiega il restante 80%?</p></div>
+<details class="practicality"><summary>📋 Posso usarlo nella pratica?</summary><div><div class="takeaway-card mt-4"><p><span class="takeaway-label">Bottom line</span></p><p class="mt-1">Il follow-up RM a 6 mesi è informativo: MVO persistente pesa soprattutto se la funzione non recupera. Analisi post hoc, 11% di eventi.</p></div></div></details>
+</article>
+<article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1016/j.jcin.2026.10.026" target="_blank" rel="noopener" class="hover:text-blue-700">Life Expectancy in Patients With Aortic Stenosis Undergoing Transcatheter Aortic Valve Replacement.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> JACC. Cardiovascular interventions · 2026-12 · Tomii D, Heg D, Pilgrim T et al.</p>
+<p class="mb-3">Registro SwissTAVI (13.651 pazienti): dopo TAVR transfemorale la perdita di aspettativa di vita rispetto alla popolazione generale è 0,29 anni a 5, 0,84 a 8 e 1,28 a 10 anni; più alta nei giovani, ad alto rischio e con danno extravalvolare. <strong>Numero che resta: −1,28 anni a 10 anni.</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Convergenza incompleta.</span> Correggere la stenosi non azzera il rischio: il danno cardiaco extravalvolare resta. Il confronto con la popolazione è la misura giusta, non solo la mortalità assoluta. ❓ <strong>Domanda di rottura:</strong> quale danno extravalvolare non viene corretto dalla valvola e come lo cercheresti prima della TAVR?</p></div>
+</article>
+<article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1111/echo.70696" target="_blank" rel="noopener" class="hover:text-blue-700">Left Atrial Reservoir Strain in Mitral Valve Prolapse: A Systematic Review and Meta-Analysis of Clinical, Pathophysiological, and Prognostic Implications.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-abstract">📄 Solo abstract</span> Echocardiography (Mount Kisco, N.Y.) · 2026-12 · Sonaglioni A, Nicolosi GL, Lombardo M</p>
+<p class="mb-3">Meta-analisi (16 studi, 6 nel pooled) sullo strain atriale sinistro di reservoir (<details class="inline"><summary><span class="chip">LASr</span></summary><span class="chip-content">Left atrial reservoir strain: deformazione dell&#39;atrio sinistro in sistole ventricolare, marcatore precoce di disfunzione atriale.</span></details>) nel prolasso mitralico: ridotto rispetto ai controlli (SMD −0,78), con associazione a MR più grave, disgiunzione anulare e aritmie; eterogeneità I² 89%. <strong>Domanda giusta: quando il LASr ridotto cambia la timeline chirurgica?</strong></p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Atrio come testimone.</span> Il ventricolo può sembrare normale mentre l'atrio registra già il carico cronico. ❓ <strong>Domanda di rottura:</strong> il LASr aggiunge informazione indipendente dalla gravità della MR o ne è solo il riflesso?</p></div>
+</article>
+<article class="mb-6 pb-6 border-b border-slate-100 last:border-0">
+<h3 class="article-title text-base mb-1"><a href="https://doi.org/10.1161/CIRCIMAGING.125.018217" target="_blank" rel="noopener" class="hover:text-blue-700">Myocardial Sheetlet Abnormality as a Microstructural Signature of Sarcomere Dysfunction in Prephenotypic HCM-Causing Sarcomere Gene Variant Carriers.</a></h3>
+<p class="ui text-xs text-slate-500 mb-3"><span class="badge-fulltext">📖 Full text</span> Circulation. Cardiovascular imaging · 2026-12-15 · Molto M, Khalique Z, Scott AD et al.</p>
+<p class="mb-3">25 portatori genotipo+/fenotipo− di varianti HCM e 20 controlli: la RM con tensore di diffusione mostra angolo dei sheetlets (E2A) elevato prima dell'ipertrofia (AUC 0,82), indipendente da spessore, strain e T1 nativo. <strong>Messaggio che resta: la microstruttura cambia prima dell'ipertrofia.</strong> Studio piccolo, ancora di ricerca.</p>
+<div class="anchor-block"><p><span class="anchor-label">🧠 L'aggancio: Prima dello spessore.</span> La parete è ancora normale, ma i sheetlets già ruotano: il segno precoce è nell'architettura, non nell'anatomia. ❓ <strong>Domanda di rottura:</strong> quale evidenza prospettica servirebbe per dire che E2A predice phenoconversione e non solo la presenza della variante?</p></div>
+</article>
+
+</section>
+
+
+
+
+
+<footer class="mt-16 pt-6 border-t border-slate-200 text-sm text-slate-500 ui">
+  <p>Brief generato automaticamente da RadioLearn Briefs il 19/12/2026 14:13.</p>
+  <p class="mt-2">Sorgenti: PubMed (NCBI), arXiv, medRxiv, Oxford Academic, Fleischner Society, industria radiologica.</p>
+  
+  <p class="mt-4"><a href="../index.html" class="text-blue-700 hover:underline">← Archivio brief</a></p>
+</footer>
+
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose', fontFamily: 'Inter, system-ui, sans-serif' });
+</script>
+
+
+</body>
+</html>
